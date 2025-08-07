@@ -1,10 +1,10 @@
-
-
-<div class="grid grid-cols-1 w-full gap-1 px-12 py-4" >
+<div class="grid grid-cols-1 w-full gap-1 px-12 py-4">
 
   <div>
     <mat-form-field class="example-form-field w-full">
-      <mat-label>Nome da tarefa</mat-label>
+      <mat-label>
+        Nome da tarefa
+      </mat-label>
       <input matInput type="text" [(ngModel)]="value">
       @if (value) {
       <button matSuffix matIconButton aria-label="Clear" (click)="value=''">

@@ -9,7 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 
 import { Navbar } from './navbar/navbar';
-import { BubbleIcon } from './bubble-icon';
+import { BubbleIcon } from './bubble-icon/bubble-icon';
 
 @NgModule({
   declarations: [

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-task-row',
@@ -7,5 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './task-row.scss'
 })
 export class TaskRow {
-
+  @Input() taskName : String = 'lava a louça';
+  @Input() personName : String = 'any person';
+  @Input() iconName : String = 'pill';
 }

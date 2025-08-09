@@ -1,4 +1,3 @@
-
 <div class="m-6">
 
   <app-task-row iconName="undo" taskName="lavar a louça" personName="keronico"></app-task-row>
@@ -6,15 +5,15 @@
   <app-task-row iconName="event" taskName="varrer a sala" personName="luciana"></app-task-row>
   <br>
   <app-task-row taskName="regar o jardim" personName="pedrito"></app-task-row>
-  <app-task-form></app-task-form>
-  
+  <!-- <app-task-form></app-task-form> -->
+
 </div>
 
 
 
-<!-- <button matFab aria-label="Example icon button with a delete icon">
-        <mat-icon>delete</mat-icon>
-      </button> -->
+<button matFab class="rounded-full" (click)="openDialog()" aria-label="Example icon button with a delete icon">
+  <mat-icon>add</mat-icon>
+</button>
 
 <!-- <h1 class="text-1xl font-bold underline pt-30">
   Tailwind is working

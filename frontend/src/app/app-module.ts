@@ -6,6 +6,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { TodoModule } from './modules/todo/todo-module';
 import { SharedModule } from './shared/shared-module';
+import { TodoListPage } from './modules/todo/pages/todo-list-page/todo-list-page';
 
 @NgModule({
   declarations: [
@@ -15,7 +16,8 @@ import { SharedModule } from './shared/shared-module';
     BrowserModule,
     AppRoutingModule,
     TodoModule,
-    SharedModule
+    SharedModule,
+    TodoListPage,
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

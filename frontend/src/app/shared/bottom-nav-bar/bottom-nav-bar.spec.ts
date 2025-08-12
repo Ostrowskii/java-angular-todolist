@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BottonNavBar } from './botton-nav-bar';
+import { BottomNavBar } from './bottom-nav-bar';
 
-describe('BottonNavBar', () => {
-  let component: BottonNavBar;
-  let fixture: ComponentFixture<BottonNavBar>;
+describe('BottomNavBar', () => {
+  let component: BottomNavBar;
+  let fixture: ComponentFixture<BottomNavBar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [BottonNavBar]
+      declarations: [BottomNavBar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BottonNavBar);
+    fixture = TestBed.createComponent(BottomNavBar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

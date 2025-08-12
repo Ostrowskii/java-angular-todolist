@@ -1,20 +1,17 @@
-<div class="m-6">
+<div class="bg-violet-200 w-full h-full">
 
-  <app-task-row iconName="undo" taskName="lavar a louça" personName="keronico"></app-task-row>
-  <br>
-  <app-task-row iconName="event" taskName="varrer a sala" personName="luciana"></app-task-row>
-  <br>
-  <app-task-row taskName="regar o jardim" personName="pedrito"></app-task-row>
-  <!-- <app-task-form></app-task-form> -->
-
+  <div class="p-6">
+    <app-day-week></app-day-week>
+    <app-task-row iconName="undo" taskName="lavar a louça" personName="keronico"></app-task-row>
+    <br>
+    <app-task-row iconName="event" taskName="varrer a sala" personName="luciana"></app-task-row>
+    <br>
+    <app-task-row taskName="regar o jardim" personName="pedrito"></app-task-row>
+    
+  </div>
+  
+  
+  
+  <app-bubble-button (clicked)="openDialog()" iconName="add" ></app-bubble-button>
+  
 </div>
-
-
-
-<button matFab class="rounded-full" (click)="openDialog()" aria-label="Example icon button with a delete icon">
-  <mat-icon>add</mat-icon>
-</button>
-
-<!-- <h1 class="text-1xl font-bold underline pt-30">
-  Tailwind is working
-</h1> -->

@@ -11,6 +11,6 @@ export class TaskForm {
 
 
   responsiblesForTheTask = new FormControl('');
-  residents: string[] = ['Any', 'Pedro', 'Ricardo', 'Luciana'];
+  residents: string[] = ['Mon', 'Tue', 'Wen', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 }

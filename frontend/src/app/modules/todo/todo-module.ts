@@ -15,23 +15,34 @@ import { SharedModule } from '../../shared/shared-module';
 
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
+
+import {MatRadioModule} from '@angular/material/radio';
+import { DayWeek } from './components/day-week/day-week';
 
 
 @NgModule({
   declarations: [
-    
+
     TaskRow,
-    TaskForm
+    TaskForm,
+    DayWeek
+  ],
+  providers: [
+    provideNativeDateAdapter()
   ],
   imports: [
-    CommonModule, MatFormFieldModule, MatInputModule, FormsModule, 
-    MatButtonModule, MatIconModule, 
-    // TodoListPage,
-    ReactiveFormsModule, MatSelectModule, SharedModule, MatDialogModule
+    CommonModule, MatFormFieldModule, MatInputModule, FormsModule,
+    MatButtonModule, MatIconModule, ReactiveFormsModule, MatSelectModule, 
+    SharedModule, MatDialogModule, MatDatepickerModule, MatRadioModule,
+    
+
   ],
   exports: [
     TaskForm,
     TaskRow,
+    DayWeek,
   ]
 })
 export class TodoModule {

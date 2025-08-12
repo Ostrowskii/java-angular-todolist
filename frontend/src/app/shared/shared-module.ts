@@ -10,12 +10,14 @@ import { MatSelectModule } from '@angular/material/select';
 
 import { Navbar } from './navbar/navbar';
 import { BubbleIcon } from './bubble-icon/bubble-icon';
+import { BubbleButton } from './bubble-button/bubble-button';
 
 @NgModule({
   declarations: [
 
     Navbar,
-    BubbleIcon
+    BubbleIcon,
+    BubbleButton
   ],
   imports: [
     CommonModule, MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule, MatIconModule,
@@ -24,7 +26,8 @@ import { BubbleIcon } from './bubble-icon/bubble-icon';
   ],
   exports:[
     Navbar,
-    BubbleIcon
+    BubbleIcon,
+    BubbleButton
   ]
 
 })

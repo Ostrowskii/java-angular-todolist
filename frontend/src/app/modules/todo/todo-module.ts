@@ -8,10 +8,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatSlideToggleModule} from '@angular/material/slide-toggle';
 
 //my components
 import { TaskRow } from './components/task-row/task-row';
@@ -39,7 +40,7 @@ import { TodoListPage } from './pages/todo-list-page/todo-list-page';
     CommonModule, MatFormFieldModule, MatInputModule, FormsModule,
     MatButtonModule, MatIconModule, ReactiveFormsModule, MatSelectModule, 
     SharedModule, MatDialogModule, MatDatepickerModule, MatRadioModule,
-    
+    MatSlideToggleModule,  
     
 
   ],

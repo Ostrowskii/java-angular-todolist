@@ -8,5 +8,5 @@ import { Component, Input } from '@angular/core';
 })
 export class BubbleIcon {
   @Input() iconName : String = 'cleaning_services';
-  @Input() bgColor : String = 'bg-violet-700';
+  @Input() bgColor : String = 'bg-violet-600';
 }

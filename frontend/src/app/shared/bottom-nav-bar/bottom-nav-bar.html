@@ -1,2 +1,53 @@
-  <app-bubble-button (clicked)="openDialog()" iconName="add" ></app-bubble-button>
-  
+<nav class="fixed 
+bg-violet-700 h-20 w-full 
+bottom-0 left-0 right-0 
+
+">
+
+
+  <div class="absolute bottom-9 left-1/2  transform -translate-x-1/2 bg-violet-200 rounded-full w-24 h-24 z-10
+flex items-center justify-center">
+    <app-bubble-button wSize="60px" tSize="40px" (clicked)="openDialog()" iconName="add" class="">
+    </app-bubble-button>
+  </div>
+
+
+  <div class="grid grid-cols-2 gap-4 h-full">
+
+    <div class="grid grid-cols-2">
+      <app-bubble-button class="flex justify-center items-center" wSize="60px" tSize="40px" bgColor="" (clicked)="openDialog()" iconName="calendar_month">
+      </app-bubble-button>
+      <app-bubble-button class="flex justify-center items-center" wSize="60px" tSize="40px" bgColor="" (clicked)="openDialog()" iconName="undo">
+      </app-bubble-button>
+    </div>
+
+
+    <div class="grid grid-cols-2">
+      <app-bubble-button class="flex justify-center items-center" wSize="60px" tSize="40px" bgColor="" (clicked)="openDialog()" iconName="redo">
+      </app-bubble-button>
+      <app-bubble-button class="flex justify-center items-center" wSize="60px" tSize="40px" bgColor="" (clicked)="openDialog()" iconName="menu">
+      </app-bubble-button>
+    </div>
+  </div>
+
+
+  <div class="absolute bottom-24 left-4 z-11">
+    <app-bubble-button wSize="2.5rem" tSize="1.5rem" (clicked)="openDialog()" iconName="event">
+    </app-bubble-button>
+  </div>
+  <div class="absolute bottom-36 left-4 z-11">
+    <app-bubble-button wSize="2.5rem" tSize="1.5rem" (clicked)="openDialog()" iconName="event_repeat">
+    </app-bubble-button>
+  </div>
+
+  <div class="absolute bottom-24 right-4 z-12">
+    <app-bubble-button wSize="2.5rem" tSize="1.5rem" (clicked)="openDialog()" iconName="edit_note">
+    </app-bubble-button>
+  </div>
+
+
+
+
+
+
+</nav>

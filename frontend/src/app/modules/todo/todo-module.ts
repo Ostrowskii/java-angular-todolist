@@ -18,10 +18,10 @@ import { MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { TaskRow } from './components/task-row/task-row';
 import { TaskForm } from './components/task-form/task-form';
 import { DayWeek } from './components/day-week/day-week';
+import { TodoListPage } from './pages/todo-list-page/todo-list-page';
 
 //my modules
 import { SharedModule } from '../../shared/shared-module';
-import { TodoListPage } from './pages/todo-list-page/todo-list-page';
 
 
 @NgModule({
@@ -34,13 +34,13 @@ import { TodoListPage } from './pages/todo-list-page/todo-list-page';
     
   ],
   providers: [
-    provideNativeDateAdapter()
+    provideNativeDateAdapter(),
   ],
   imports: [
     CommonModule, MatFormFieldModule, MatInputModule, FormsModule,
     MatButtonModule, MatIconModule, ReactiveFormsModule, MatSelectModule, 
     SharedModule, MatDialogModule, MatDatepickerModule, MatRadioModule,
-    MatSlideToggleModule,  
+    MatSlideToggleModule, 
     
 
   ],

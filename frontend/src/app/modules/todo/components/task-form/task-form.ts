@@ -1,35 +1,65 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { FormControl } from '@angular/forms';
-import { TaskService } from '../../../../services/task.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { TaskService, Task, Priority, CompletionStatus } from '../../../../services/task.service';
+
 @Component({
   selector: 'app-task-form',
   standalone: false,
   templateUrl: './task-form.html',
-  styleUrl: './task-form.scss'
+  styleUrls: ['./task-form.scss']
 })
 export class TaskForm {
-  // value = 'Lavar louça';
-  // responsiblesForTheTask = new FormControl('');
-  residents: string[] = ['Mon', 'Tue', 'Wen', 'Thu', 'Fri', 'Sat', 'Sun'];
+  taskForm: FormGroup;
 
-  task = {
-    name: '',
-    description: '',
-    date: new Date(),
-    priority: 1
-  }
+  priorities: Priority[] = ['LOW', 'MEDIUM', 'HIGH'];
+  // statuses: CompletionStatus[] = ['NOT_STARTED', 'ON_GOING', 'FINISHED'];
 
-  constructor(private taskService: TaskService) { }
+  statuses = [
+  { value: CompletionStatus.NOT_STARTED, label: 'Not Started' },
+  { value: CompletionStatus.ON_GOING, label: 'In Progress' },
+  { value: CompletionStatus.FINISHED, label: 'Finished' }
+];
 
+  // Mock de usuários
+  users = [
+    { id: 1, name: 'lucy' },
+    { id: 2, name: 'jann' },
+    { id: 3, name: 'jann2' },
+    { id: 4, name: 'keronic' },
+    { id: 5, name: 'pedro' },
+  ];
 
-  addUniqueTask() {
-    const taskToSend = { ...this.task, date: this.task.date.toISOString().split('T')[0] };
-    this.taskService.addTask(taskToSend).subscribe({
-      next: () => console.log('Task successfully added!'),
-      error: err => console.error('Error while trying to add task', err)
+  constructor(private fb: FormBuilder, private taskService: TaskService) {
+    this.taskForm = this.fb.group({
+      name: ['', Validators.required],
+      description: [''],
+      priority: ['LOW', Validators.required],
+      completionStatus: ['NOT_STARTED'],
+      rewardPoints: [0],
+      responsible: [null, Validators.required]
     });
   }
 
+  addUniqueTask() {
+    if (this.taskForm.invalid) {
+      console.error('Formulário inválido');
+      return;
+    }
 
+    const formValue = this.taskForm.value;
+
+    const taskToSend: Task = {
+      name: formValue.name,
+      description: formValue.description,
+      priority: formValue.priority,
+      completionStatus: formValue.completionStatus,
+      rewardPoints: formValue.rewardPoints,
+      responsible: { id: formValue.responsible } // Envia só o ID
+    };
+
+    this.taskService.addTask(taskToSend).subscribe({
+      next: () => console.log('Task adicionada com sucesso!'),
+      error: err => console.error('Erro ao adicionar task', err)
+    });
+  }
 }

@@ -6,32 +6,27 @@ import { Task, TaskService } from '../../../../services/task.service';
   templateUrl: './todo-list-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
-  
+
   styleUrl: './todo-list-page.scss'
 })
 export class TodoListPage {
 
-tasks: Task[] = [];
+  tasks: Task[] = [];
 
   constructor(private taskService: TaskService, private cdr: ChangeDetectorRef
-) {}
+  ) { }
 
   ngOnInit() {
-    this.loadTasks();
-  }
-
-  loadTasks() {
-    this.taskService.getTasks().subscribe({
-      next: (data) => {
-        this.tasks = data;
-        this.cdr.markForCheck();
-      },
-
-      error: (err) => console.error('Erro ao carregar tasks', err)
+    this.taskService.tasks$.subscribe(tasks => {
+      this.tasks = tasks;
+      this.cdr.markForCheck();
     });
+    this.taskService.loadTasks();
+
   }
-
-
-  
 
 }
+
+
+
+
